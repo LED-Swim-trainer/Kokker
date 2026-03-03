@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Page</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e1e1e, #2c3e50);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+        flex-direction: column;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+
+    .video-wrapper {
+        width: 90%;
+        max-width: 900px;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    .video-wrapper iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .controls {
+        margin-top: 20px;
+    }
+
+    .controls button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #3498db;
+        color: white;
+        font-size: 14px;
+        transition: 0.3s ease;
+    }
+
+    .controls button:hover {
+        background: #2980b9;
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>Embedded Video</h1>
+
+<div class="video-wrapper">
+    <iframe 
+        src="https://drive.google.com/file/d/1oIzN9SaAAw8O4PN4mRpa2W5XibqaKLkp/preview" 
+        allow="autoplay; encrypted-media" 
+        allowfullscreen>
+    </iframe>
+</div>
+
+<div class="controls">
+    <button onclick="reloadVideo()">Reload Video</button>
+</div>
+
+<script>
+function reloadVideo() {
+    const iframe = document.querySelector("iframe");
+    iframe.src = iframe.src;
+}
+</script>
+
+</body>
+</html>
